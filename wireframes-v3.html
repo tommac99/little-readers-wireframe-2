@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Readers — Wireframes v3</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Cinzel&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #FAFAF8;
+    color: #333;
+    padding: 40px 20px;
+  }
+
+  h1 { text-align: center; font-family: 'Cinzel', serif; font-size: 28px; color: #244F70; margin-bottom: 4px; }
+  .subtitle { text-align: center; color: #888; font-size: 14px; margin-bottom: 48px; }
+  .section-title { text-align: center; font-size: 20px; font-weight: 700; color: #244F70; margin: 56px 0 8px; padding-top: 32px; border-top: 1px solid #ddd; }
+  .section-subtitle { text-align: center; color: #999; font-size: 13px; margin-bottom: 32px; }
+  .section-note { text-align: center; color: #B08040; font-size: 12px; font-style: italic; margin-bottom: 24px; background: #FFF8EE; padding: 8px 16px; border-radius: 8px; display: inline-block; margin-left: auto; margin-right: auto; }
+  .note-row { text-align: center; margin-bottom: 24px; }
+
+  .screen-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; margin-bottom: 24px; }
+  .screen-wrapper { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .screen-label { font-size: 11px; font-weight: 700; color: #244F70; letter-spacing: 0.5px; text-transform: uppercase; }
+  .screen-name { font-size: 13px; color: #666; margin-bottom: 4px; }
+
+  /* Phone frame — taller to use full height */
+  .phone {
+    width: 280px;
+    height: 600px;
+    border: 2.5px solid #C0C0C0;
+    border-radius: 36px;
+    background: #FAFAF8;
+    padding: 20px 16px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .phone .notch { width: 80px; height: 6px; background: #D0D0D0; border-radius: 3px; margin: 0 auto 12px; flex-shrink: 0; }
+  .phone .content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* Top bar with back + parent icon */
+  .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-shrink: 0; }
+  .top-bar .back { font-size: 12px; color: #888; }
+  .top-bar .parent-icon { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #C8C8C8; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #AAA; background: #F0F0EE; }
+
+  /* Wireframe elements */
+  .wf-box { background: #ECECEC; border: 1.5px solid #C8C8C8; border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 600; text-align: center; color: #444; }
+  .wf-box-light { background: #F2F2F0; border: 1.5px solid #D8D8D8; border-radius: 10px; padding: 8px 12px; font-size: 12px; text-align: center; color: #666; }
+  .wf-btn { background: #E8E8E6; border: 1.5px solid #BFBFBF; border-radius: 20px; padding: 12px 20px; font-size: 14px; font-weight: 600; text-align: center; color: #444; }
+  .wf-btn-primary { background: #D8E8D8; border: 1.5px solid #A4AA83; border-radius: 20px; padding: 12px 20px; font-size: 14px; font-weight: 700; text-align: center; color: #244F70; }
+  .wf-btn-social { background: #F0F0EE; border: 1.5px solid #C8C8C8; border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 600; text-align: center; color: #444; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .wf-input { background: #fff; border: 1.5px solid #D0D0D0; border-radius: 10px; padding: 10px 12px; font-size: 12px; color: #AAA; }
+  .wf-divider { display: flex; align-items: center; gap: 8px; color: #BBB; font-size: 11px; }
+  .wf-divider::before, .wf-divider::after { content: ''; flex: 1; height: 1px; background: #D8D8D8; }
+  .wf-placeholder { border: 2px dashed #C8C8C8; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-direction: column; color: #AAA; font-size: 11px; gap: 4px; background: #F8F8F6; }
+  .wf-placeholder .emoji { font-size: 24px; opacity: 0.6; }
+
+  .wf-dots { display: flex; gap: 6px; justify-content: center; }
+  .wf-dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #BFBFBF; background: transparent; }
+  .wf-dot.filled { background: #A4AA83; border-color: #A4AA83; }
+  .wf-dot.current { background: #244F70; border-color: #244F70; }
+
+  .wf-star { color: #D4A017; font-size: 20px; }
+  .wf-star-empty { color: #D0D0D0; font-size: 20px; }
+  .wf-link { font-size: 12px; color: #888; text-align: center; text-decoration: underline; }
+  .wf-text-sm { font-size: 11px; color: #999; text-align: center; }
+  .wf-text-md { font-size: 13px; color: #666; text-align: center; }
+  .wf-text-lg { font-size: 16px; color: #444; text-align: center; font-weight: 600; }
+  .wf-text-xl { font-size: 18px; color: #333; text-align: center; font-weight: 700; }
+  .wf-logo { font-family: 'Cinzel', serif; font-size: 20px; color: #244F70; text-align: center; }
+
+  .spacer { flex: 1; }
+  .gap-4 { height: 4px; flex-shrink: 0; }
+  .gap-6 { height: 6px; flex-shrink: 0; }
+  .gap-8 { height: 8px; flex-shrink: 0; }
+  .gap-12 { height: 12px; flex-shrink: 0; }
+  .gap-16 { height: 16px; flex-shrink: 0; }
+  .gap-20 { height: 20px; flex-shrink: 0; }
+  .gap-24 { height: 24px; flex-shrink: 0; }
+
+  .row-center { display: flex; gap: 8px; align-items: center; justify-content: center; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .flex-1 { flex: 1; }
+
+  .timer-bar { height: 6px; background: linear-gradient(90deg, #6ABF69 0%, #6ABF69 60%, #F5C342 80%, #E57373 100%); border-radius: 3px; width: 100%; flex-shrink: 0; }
+
+  /* Journey zig-zag */
+  .journey-zigzag { display: flex; flex-direction: column; align-items: center; gap: 0; width: 100%; padding: 0 20px; }
+  .journey-row { display: flex; width: 100%; align-items: center; margin: 4px 0; }
+  .journey-row.left { justify-content: flex-start; padding-left: 20px; }
+  .journey-row.center { justify-content: center; }
+  .journey-row.right { justify-content: flex-end; padding-right: 20px; }
+  .j-dot { width: 36px; height: 36px; border-radius: 50%; border: 2.5px solid #C8C8C8; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #999; background: #F0F0EE; flex-shrink: 0; }
+  .j-dot.complete { background: #D8E8D8; border-color: #A4AA83; color: #5B8A6B; }
+  .j-dot.active { background: #D0E4F0; border-color: #244F70; color: #244F70; box-shadow: 0 0 0 4px rgba(36,79,112,0.12); }
+  .j-dot.locked { opacity: 0.35; }
+  .j-dot.mastery { border-radius: 8px; border-color: #D4A017; background: #FFF8E1; width: 40px; height: 40px; }
+  .j-connector { width: 30px; height: 2px; background: #D8D8D8; flex-shrink: 0; }
+  .j-connector.done { background: #A4AA83; }
+
+  /* Auto-continue button */
+  .auto-btn { position: relative; overflow: hidden; }
+  .auto-btn .progress-ring { position: absolute; bottom: 0; left: 0; height: 4px; background: #A4AA83; border-radius: 2px; width: 60%; }
+
+  /* Soft incorrect feedback */
+  .feedback-soft { border: 2px solid #E8D5A0; background: #FFFBEE; border-radius: 14px; padding: 8px; text-align: center; }
+  .feedback-correct { border: 2px solid #A4D4A0; background: #F0FAF0; border-radius: 14px; padding: 8px; text-align: center; }
+
+  .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #C0C0C0; }
+  .pin-dot.filled { background: #244F70; border-color: #244F70; }
+
+  .numpad { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; max-width: 180px; margin: 0 auto; }
+  .numpad-key { width: 48px; height: 42px; border: 1.5px solid #D0D0D0; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; color: #444; background: #F8F8F6; }
+
+  .stat-card { background: #F2F2F0; border: 1.5px solid #D8D8D8; border-radius: 10px; padding: 10px; text-align: center; }
+  .stat-card .num { font-size: 18px; font-weight: 700; color: #244F70; }
+  .stat-card .label { font-size: 10px; color: #999; margin-top: 2px; }
+
+  .avatar-option { width: 52px; height: 52px; border-radius: 50%; border: 2px solid #D0D0D0; display: flex; align-items: center; justify-content: center; font-size: 24px; background: #F8F8F6; }
+  .avatar-option.selected { border-color: #244F70; border-width: 3px; background: #E8F0F8; }
+
+  .child-card { background: #F2F2F0; border: 1.5px solid #D8D8D8; border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; }
+  .child-card .avatar { font-size: 28px; }
+  .child-card .info { flex: 1; }
+  .child-card .name { font-size: 14px; font-weight: 600; color: #444; }
+  .child-card .detail { font-size: 11px; color: #999; }
+
+  .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #ECECEC; font-size: 13px; color: #555; }
+
+  .plan-card { background: #F8F8F6; border: 1.5px solid #D0D0D0; border-radius: 12px; padding: 10px 12px; }
+  .plan-card.featured { border-color: #A4AA83; background: #F0F5EE; }
+  .plan-card .plan-name { font-size: 13px; font-weight: 700; color: #444; }
+  .plan-card .plan-price { font-size: 12px; color: #666; }
+  .plan-card .plan-note { font-size: 10px; color: #999; }
+
+  .progress-bar { height: 8px; background: #E0E0E0; border-radius: 4px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; border-radius: 4px; }
+
+  .accordion-row { padding: 6px 0; font-size: 13px; color: #555; display: flex; align-items: center; gap: 6px; }
+  .accordion-row .arrow { font-size: 10px; color: #AAA; }
+
+  /* Attempt history card */
+  .attempt-card { background: #F8F8F6; border: 1px solid #E0E0E0; border-radius: 8px; padding: 8px 10px; font-size: 11px; }
+  .attempt-card .header { display: flex; justify-content: space-between; font-weight: 600; color: #444; margin-bottom: 4px; }
+  .attempt-card .rounds { color: #888; }
+
+  /* Word accuracy pill */
+  .word-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 12px; font-size: 10px; font-weight: 600; }
+  .word-pill.strong { background: #E8F5E9; color: #4CAF50; }
+  .word-pill.weak { background: #FFF3E0; color: #E65100; }
+  .word-pill.ok { background: #F5F5F5; color: #888; }
+
+  /* Screen descriptions for client review */
+  .screen-desc {
+    width: 280px;
+    background: #F8F7F4;
+    border: 1px solid #E0DDD8;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #555;
+    margin-top: 4px;
+  }
+  .screen-desc strong { color: #244F70; }
+  .screen-desc .desc-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #244F70;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #E8E5E0;
+    padding-bottom: 4px;
+  }
+  .screen-desc ul { margin: 4px 0 0 16px; padding: 0; }
+  .screen-desc li { margin-bottom: 3px; }
+</style>
+</head>
+<body>
+
+<h1>Little Readers</h1>
+<p class="subtitle">Wireframe Overview v3 · All Screens + Full World 1 Walkthrough · April 2026</p>
+
+<!-- ============ AUTH SCREENS ============ -->
+<div class="section-title">Auth Screens</div>
+<p class="section-subtitle">4 Onboarding Slides → Sign In → Sign Up → Create Child</p>
+
+<div class="screen-row">
+
+  <!-- AUTH-01a: Onboarding Slide 1 -->
+  <div class="screen-wrapper">
+    <div class="screen-label">AUTH-01a</div>
+    <div class="screen-name">Onboarding · Slide 1</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="gap-24"></div>
+        <div style="font-size: 48px; text-align: center;">🌟</div>
+        <div class="gap-20"></div>
+        <div class="wf-text-xl">A phonics journey, one lesson at a time</div>
+        <div class="gap-12"></div>
+        <div class="wf-text-md">Your child follows a guided path — one short lesson each day, building confidence step by step.</div>
+        <div class="spacer"></div>
+        <div class="wf-dots">
+          <div class="wf-dot current"></div>
+          <div class="wf-dot"></div>
+          <div class="wf-dot"></div>
+          <div class="wf-dot"></div>
+        </div>
+        <div class="gap-16"></div>
+        <div class="wf-link">Skip</div>
+        <div class="gap-8"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works</div>
+      <strong>First launch only.</strong> Parents see these 4 slides once when they first open the app. They can swipe between slides or tap "Skip" to go straight to sign-up. The final slide has a "Get Started" button instead of "Skip". After completing onboarding, parents are taken to the sign-in/sign-up screen. Onboarding never appears again.
+    </div>
+  </div>
+
+  <!-- AUTH-01b: Onboarding Slide 2 -->
+  <div class="screen-wrapper">
+    <div class="screen-label">AUTH-01b</div>
+    <div class="screen-name">Onboarding · Slide 2</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="gap-24"></div>
+        <div style="font-size: 48px; text-align: center;">📚</div>
+        <div class="gap-20"></div>
+        <div class="wf-text-xl">Built by teachers, backed by research</div>
+        <div class="gap-12"></div>
+        <div class="wf-text-md">Every lesson follows the UK phonics curriculum, designed by qualified teachers with years of experience.</div>
+        <div class="spacer"></div>
+        <div class="wf-dots">
+          <div class="wf-dot filled"></div>
+          <div class="wf-dot current"></div>
+          <div class="wf-dot"></div>
+          <div class="wf-dot"></div>
+        </div>
+        <div class="gap-16"></div>
+        <div class="wf-link">Skip</div>
+        <div class="gap-8"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works</div>
+      Establishes <strong>credibility and trust</strong> — parents need to know this is a proper curriculum, not just a game. The filled dots show progress through the onboarding slides.
+    </div>
+  </div>
+
+  <!-- AUTH-01c: Onboarding Slide 3 -->
+  <div class="screen-wrapper">
+    <div class="screen-label">AUTH-01c</div>
+    <div class="screen-name">Onboarding · Slide 3</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="gap-24"></div>
+        <div style="font-size: 48px; text-align: center;">📊</div>
+        <div class="gap-20"></div>
+        <div class="wf-text-xl">Your child's progress, your peace of mind</div>
+        <div class="gap-12"></div>
+        <div class="wf-text-md">See exactly what they're learning, where they shine, and what to practice together — all behind a parent-only PIN.</div>
+        <div class="spacer"></div>
+        <div class="wf-dots">
+          <div class="wf-dot filled"></div>
+          <div class="wf-dot filled"></div>
+          <div class="wf-dot current"></div>
+          <div class="wf-dot"></div>
+        </div>
+        <div class="gap-16"></div>
+        <div class="wf-link">Skip</div>
+        <div class="gap-8"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works</div>
+      Introduces the <strong>parent dashboard</strong> concept early — parents know they'll be able to track their child's learning. The "parent-only PIN" mention sets expectations for the parental gate.
+    </div>
+  </div>
+
+  <!-- AUTH-01d: Onboarding Slide 4 -->
+  <div class="screen-wrapper">
+    <div class="screen-label">AUTH-01d</div>
+    <div class="screen-name">Onboarding · Slide 4</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="gap-24"></div>
+        <div style="font-size: 48px; text-align: center;">🛡️</div>
+        <div class="gap-20"></div>
+        <div class="wf-text-xl">No ads. No tracking. Just learning.</div>
+        <div class="gap-12"></div>
+        <div class="wf-text-md">We never show ads, never sell data, and never let children access anything outside the app. Your family's privacy comes first.</div>
+        <div class="spacer"></div>
+        <div class="wf-dots">
+          <div class="wf-dot filled"></div>
+          <div class="wf-dot filled"></div>
+          <div class="wf-dot filled"></div>
+          <div class="wf-dot current"></div>
+        </div>
+        <div class="gap-16"></div>
+        <div class="wf-btn-primary">Get Started</div>
+        <div class="gap-8"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works</div>
+      <strong>Privacy-first messaging</strong> — the final slide before sign-up. Builds trust with safety-conscious parents. "Get Started" replaces "Skip" on this last slide and takes the parent to the sign-up screen.
+    </div>
+  </div>
+
+</div>
+
+<div class="screen-row">
+
+  <!-- AUTH-02: Sign In -->
+  <div class="screen-wrapper">
+    <div class="screen-label">AUTH-02</div>
+    <div class="screen-name">Sign In</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="gap-24"></div>
+        <div class="wf-logo">Little Readers</div>
+        <div class="gap-24"></div>
+        <div class="wf-btn-social">🍎 Continue with Apple</div>
+        <div class="gap-8"></div>
+        <div class="wf-btn-social">G Continue with Google</div>
+        <div class="gap-16"></div>
+        <div class="wf-divider">or</div>
+        <div class="gap-12"></div>
+        <div class="wf-input">Email address</div>
+        <div class="gap-6"></div>
+        <div class="wf-input">Password</div>
+        <div class="gap-12"></div>
+        <div class="wf-btn-primary">Sign In</div>
+        <div class="spacer"></div>
+        <div class="wf-text-sm">Don't have an account? <u>Sign Up</u></div>
+        <div class="gap-4"></div>
+        <div class="wf-text-sm">Forgot password?</div>
+        <div class="gap-8"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works</div>
+      <strong>Parent sign-in screen.</strong> The big buttons at the top (Apple + Google) are the primary path — one tap to sign in. Email/password is a fallback below the divider for parents who prefer it.
+      <ul>
+        <li>Apple Sign In is <strong>required by the App Store</strong> if we offer any social login</li>
+        <li>Tapping "Sign Up" switches to the registration screen</li>
+        <li>"Forgot password?" triggers a reset email</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- AUTH-03: Sign Up -->
+  <div class="screen-wrapper">
+    <div class="screen-label">AUTH-03</div>
+    <div class="screen-name">Sign Up</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="gap-24"></div>
+        <div class="wf-logo">Little Readers</div>
+        <div class="wf-text-md">Create Account</div>
+        <div class="gap-16"></div>
+        <div class="wf-btn-social">🍎 Continue with Apple</div>
+        <div class="gap-8"></div>
+        <div class="wf-btn-social">G Continue with Google</div>
+        <div class="gap-12"></div>
+        <div class="wf-divider">or</div>
+        <div class="gap-8"></div>
+        <div class="wf-input">Full name</div>
+        <div class="gap-6"></div>
+        <div class="wf-input">Email address</div>
+        <div class="gap-6"></div>
+        <div class="wf-input">Password</div>
+        <div class="gap-12"></div>
+        <div class="wf-btn-primary">Create Account</div>
+        <div class="spacer"></div>
+        <div class="wf-text-sm">Already have an account? <u>Sign In</u></div>
+        <div class="gap-4"></div>
+        <div class="wf-text-sm" style="font-size: 9px;">By signing up you agree to our Terms & Privacy Policy</div>
+        <div class="gap-8"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works</div>
+      <strong>Parent registration.</strong> Same layout as sign-in with a name field added. Social sign-up (Apple/Google) is the fastest path. The Terms &amp; Privacy link at the bottom is required for COPPA compliance (children's app).
+    </div>
+  </div>
+
+  <!-- AUTH-04: Create Child -->
+  <div class="screen-wrapper">
+    <div class="screen-label">AUTH-04</div>
+    <div class="screen-name">Create Child Profile</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="gap-24"></div>
+        <div class="wf-text-xl">Who's learning today?</div>
+        <div class="gap-24"></div>
+        <div class="wf-input">Child's name</div>
+        <div class="gap-20"></div>
+        <div class="wf-text-md">Pick an avatar</div>
+        <div class="gap-12"></div>
+        <div class="row-center">
+          <div class="avatar-option">🐰</div>
+          <div class="avatar-option">🐻</div>
+          <div class="avatar-option selected">🦊</div>
+        </div>
+        <div class="spacer"></div>
+        <div class="wf-btn-primary">Let's Go!</div>
+        <div class="gap-16"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works</div>
+      <strong>Immediately after first sign-up.</strong> The parent enters their child's name and picks an avatar (bunny, bear, or fox). This creates the first child profile. The app supports up to 3 children per account — additional children can be added from the parent dashboard later.
+      <ul>
+        <li>Tapping "Let's Go!" takes the child straight to the Entry screen</li>
+        <li>The avatar appears throughout the app next to the child's name</li>
+        <li>In production, the avatars will be custom illustrations — for now they're emoji placeholders</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ CHILD SCREENS ============ -->
+<div class="section-title">Child Screens</div>
+<p class="section-subtitle">Entry → Journey Map → Lessons → Completion → World Gate</p>
+<div class="note-row"><span class="section-note">v2: Back button top-left, parent icon top-right on all child screens. Full-height lesson layouts. Zig-zag journey. Soft incorrect feedback. 3s auto-continue.</span></div>
+
+<div class="screen-row">
+
+  <!-- CHILD-01: Entry -->
+  <div class="screen-wrapper">
+    <div class="screen-label">CHILD-01</div>
+    <div class="screen-name">Entry / Welcome</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="top-bar">
+          <div></div>
+          <div class="parent-icon">👤</div>
+        </div>
+        <div class="spacer"></div>
+        <div style="text-align: center; font-size: 40px;">🦊</div>
+        <div class="gap-8"></div>
+        <div class="wf-text-xl">Hi, Isla!</div>
+        <div class="spacer"></div>
+        <div class="wf-btn-primary" style="font-size: 18px; padding: 16px; border-radius: 28px;">START</div>
+        <div class="gap-24"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works</div>
+      <strong>The first thing a child sees.</strong> Minimal and calm — their avatar, their name, and one big "Start" button. No text to read, no choices to make. The child just taps START and goes to their Journey Map.
+      <ul>
+        <li>The small person icon (top-right) is for <strong>parents only</strong> — tapping it opens the PIN screen to access the parent dashboard</li>
+        <li>The background colour will change based on which world the child is currently in</li>
+        <li>If there are multiple children on the account, the parent selects the child from the parent area first</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CHILD-02: Journey Map -->
+  <div class="screen-wrapper">
+    <div class="screen-label">CHILD-02</div>
+    <div class="screen-name">Journey Map</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="top-bar">
+          <div class="back">← Back</div>
+          <div class="parent-icon">👤</div>
+        </div>
+        <div class="wf-box" style="font-size: 12px; padding: 6px 10px;">Sound Awareness Island</div>
+        <div class="gap-6"></div>
+        <div class="wf-text-sm" style="color: #A4AA83;">Path 1 · Listening to Sounds</div>
+        <div class="gap-8"></div>
+
+        <!-- Zig-zag journey path with lesson titles -->
+        <div class="journey-zigzag">
+          <div class="journey-row" style="justify-content: flex-start; padding-left: 24px;">
+            <div class="j-dot complete">⭐</div>
+            <div style="margin-left: 8px; font-size: 10px; color: #5B8A6B; font-weight: 600;">Animal Sounds</div>
+          </div>
+          <div class="journey-row" style="justify-content: flex-end; padding-right: 24px;">
+            <div style="margin-right: 8px; font-size: 10px; color: #5B8A6B; font-weight: 600;">Animal Sounds ⏱</div>
+            <div class="j-dot complete">⭐</div>
+          </div>
+          <div class="journey-row" style="justify-content: flex-start; padding-left: 36px;">
+            <div class="j-dot active" style="font-size: 10px;">▶</div>
+            <div style="margin-left: 8px; font-size: 10px; color: #244F70; font-weight: 700;">Environment Sounds</div>
+          </div>
+          <div class="journey-row" style="justify-content: flex-end; padding-right: 24px;">
+            <div style="margin-right: 8px; font-size: 10px; color: #BBB;">Environment ⏱</div>
+            <div class="j-dot locked">🔒</div>
+          </div>
+          <div class="journey-row" style="justify-content: flex-start; padding-left: 24px;">
+            <div class="j-dot locked">🔒</div>
+            <div style="margin-left: 8px; font-size: 10px; color: #BBB;">Mixed Sounds</div>
+          </div>
+          <div class="journey-row" style="justify-content: flex-end; padding-right: 24px;">
+            <div style="margin-right: 8px; font-size: 10px; color: #BBB;">Mixed Sounds ⏱</div>
+            <div class="j-dot locked">🔒</div>
+          </div>
+          <div class="journey-row center">
+            <div class="j-dot mastery locked">👑</div>
+            <div style="margin-left: 8px; font-size: 10px; color: #BBB;">Mastery</div>
+          </div>
+        </div>
+
+        <div class="gap-6"></div>
+        <div class="wf-text-sm" style="opacity: 0.4;">Path 2 · Syllable Counting 🔒</div>
+        <div class="gap-4"></div>
+        <div class="journey-zigzag" style="opacity: 0.3;">
+          <div class="journey-row" style="justify-content: flex-start; padding-left: 24px;">
+            <div class="j-dot locked">🔒</div>
+            <div style="margin-left: 8px; font-size: 10px; color: #BBB;">2-Syllable Words</div>
+          </div>
+          <div class="journey-row" style="justify-content: flex-end; padding-right: 24px;">
+            <div style="margin-right: 8px; font-size: 10px; color: #BBB;">2-Syllable ⏱</div>
+            <div class="j-dot locked">🔒</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works</div>
+      <strong>The child's home — their learning journey.</strong> A winding path (like Duolingo) showing every lesson as a dot. The child scrolls down through their journey.
+      <ul>
+        <li><strong>Green dots (⭐)</strong> = completed lessons. The child earned stars here.</li>
+        <li><strong>Glowing blue dot (▶)</strong> = the current lesson. The child taps this to start their next lesson.</li>
+        <li><strong>Grey dots (🔒)</strong> = locked. These unlock one at a time as the child completes each lesson.</li>
+        <li><strong>Crown dot (👑)</strong> = the mastery lesson at the end of each path. This tests everything in the path. The child must pass mastery to unlock the next path.</li>
+        <li>The journey is <strong>strictly linear</strong> — no skipping ahead. Each lesson must be completed before the next one unlocks.</li>
+        <li>When the child reaches Path 2, 3, 4, and eventually World 2, the path continues scrolling downward.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CHILD-03a: Lesson tap_picture FULL HEIGHT -->
+  <div class="screen-wrapper">
+    <div class="screen-label">CHILD-03a</div>
+    <div class="screen-name">Lesson · tap_picture</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="top-bar">
+          <div class="back">← Back</div>
+          <div></div>
+        </div>
+        <div class="wf-dots">
+          <div class="wf-dot filled"></div>
+          <div class="wf-dot filled"></div>
+          <div class="wf-dot current"></div>
+          <div class="wf-dot"></div>
+          <div class="wf-dot"></div>
+        </div>
+        <div class="gap-16"></div>
+        <div class="wf-text-lg" style="font-size: 17px;">Which animal makes this sound?</div>
+        <div class="gap-16"></div>
+        <div class="wf-box-light" style="display: inline-flex; align-items: center; gap: 10px; margin: 0 auto; padding: 12px 24px; font-size: 16px; border-radius: 20px;">
+          <span>🔊</span> <em style="font-size: 18px;">woof!</em>
+        </div>
+        <div class="spacer"></div>
+        <div class="grid-2" style="gap: 10px;">
+          <div class="wf-placeholder" style="height: 120px; border-radius: 14px;">
+            <div class="emoji" style="font-size: 32px;">🐕</div>
+            dog image
+          </div>
+          <div class="wf-placeholder" style="height: 120px; border-radius: 14px;">
+            <div class="emoji" style="font-size: 32px;">🐈</div>
+            cat image
+          </div>
+        </div>
+        <div class="gap-6"></div>
+        <div class="grid-2">
+          <div class="wf-box-light" style="font-size: 13px; font-weight: 600;">Dog</div>
+          <div class="wf-box-light" style="font-size: 13px; font-weight: 600;">Cat</div>
+        </div>
+        <div class="gap-12"></div>
+        <div style="text-align: center; font-size: 22px; color: #CCC;">🔊</div>
+        <div class="gap-8"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works — Normal Lesson (tap_picture)</div>
+      <strong>The most common lesson type.</strong> The child hears a sound and taps the matching picture. This is how every lesson in Path 1 (Listening to Sounds) works.
+      <ul>
+        <li><strong>5 dots at top</strong> = 5 rounds in this lesson. Each dot fills in as the child completes a round.</li>
+        <li>The <strong>sound prompt</strong> plays automatically when the round starts — e.g., a dog barking sound.</li>
+        <li>The child sees <strong>2, 3, or 4 picture cards</strong> (easier rounds have 2 options, harder rounds have 4).</li>
+        <li><strong>Correct answer:</strong> The card glows green + a happy chime plays. After 1.2 seconds, the next round appears automatically (no "Next" button).</li>
+        <li><strong>Wrong answer:</strong> The card wobbles gently + a soft sound plays. The sound prompt replays so the child can try again. They get <strong>unlimited retries</strong> on normal lessons.</li>
+        <li>The 🔊 button at the bottom lets the child <strong>replay the sound</strong> at any time.</li>
+        <li>After round 5, the child goes to the Completion Screen.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CHILD-03b: Lesson timed -->
+  <div class="screen-wrapper">
+    <div class="screen-label">CHILD-03b</div>
+    <div class="screen-name">Lesson · timed</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="top-bar">
+          <div class="back">← Back</div>
+          <div></div>
+        </div>
+        <div class="timer-bar"></div>
+        <div class="gap-16"></div>
+        <div class="wf-text-lg" style="font-size: 17px;">Which animal makes this sound?</div>
+        <div class="gap-16"></div>
+        <div class="wf-box-light" style="display: inline-flex; align-items: center; gap: 10px; margin: 0 auto; padding: 12px 24px; font-size: 16px; border-radius: 20px;">
+          <span>🔊</span> <em style="font-size: 18px;">moo!</em>
+        </div>
+        <div class="spacer"></div>
+        <div class="grid-2" style="gap: 10px;">
+          <div class="wf-placeholder" style="height: 120px; border-radius: 14px;">
+            <div class="emoji" style="font-size: 32px;">🐄</div>
+            cow image
+          </div>
+          <div class="wf-placeholder" style="height: 120px; border-radius: 14px;">
+            <div class="emoji" style="font-size: 32px;">🐴</div>
+            horse image
+          </div>
+        </div>
+        <div class="gap-6"></div>
+        <div class="grid-2">
+          <div class="wf-box-light" style="font-size: 13px; font-weight: 600;">Cow</div>
+          <div class="wf-box-light" style="font-size: 13px; font-weight: 600;">Horse</div>
+        </div>
+        <div class="gap-12"></div>
+        <div style="text-align: center; font-size: 22px; color: #CCC;">🔊</div>
+        <div class="gap-8"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works — Timed Lesson</div>
+      <strong>Same interaction, but with a countdown timer.</strong> Every normal lesson has a timed companion that uses the same sounds/pictures but adds time pressure.
+      <ul>
+        <li>The <strong>timer bar at the top</strong> replaces the 5 dots. It starts green and shrinks as time runs out — turning amber at 15 seconds, red at 5 seconds.</li>
+        <li>There's <strong>no limit on rounds</strong> — the child keeps going until the timer runs out. "You completed 12 rounds!" is shown at the end.</li>
+        <li><strong>Wrong answer:</strong> The sound replays once, then the app moves on automatically. The child only gets <strong>one retry</strong> per round in timed mode (vs unlimited in normal mode).</li>
+        <li>Timed lessons are <strong>faster-paced</strong> — correct answers advance after 0.8 seconds (vs 1.2 seconds in normal).</li>
+        <li>Timed companions are unlocked after the normal lesson is completed.</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- More interaction types -->
+<div class="screen-row">
+
+  <!-- CHILD-03c: tap_clap -->
+  <div class="screen-wrapper">
+    <div class="screen-label">CHILD-03c</div>
+    <div class="screen-name">Lesson · tap_clap</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="top-bar"><div class="back">← Back</div><div></div></div>
+        <div class="wf-dots">
+          <div class="wf-dot filled"></div>
+          <div class="wf-dot current"></div>
+          <div class="wf-dot"></div>
+          <div class="wf-dot"></div>
+          <div class="wf-dot"></div>
+        </div>
+        <div class="gap-20"></div>
+        <div class="wf-text-lg" style="font-size: 17px;">How many claps?</div>
+        <div class="gap-16"></div>
+        <div class="wf-box-light" style="display: inline-flex; align-items: center; gap: 10px; margin: 0 auto; padding: 12px 24px; font-size: 16px; border-radius: 20px;">
+          <span>🔊</span> <em style="font-size: 18px;">"el · e · phant"</em>
+        </div>
+        <div class="spacer"></div>
+        <div style="display: flex; justify-content: center; gap: 14px;">
+          <div class="wf-placeholder" style="width: 76px; height: 90px; border-radius: 14px;">
+            <div class="emoji" style="font-size: 28px;">👏</div>
+            <div style="font-weight: 600; font-size: 13px; color: #666;">1</div>
+          </div>
+          <div class="wf-placeholder" style="width: 76px; height: 90px; border-radius: 14px;">
+            <div class="emoji" style="font-size: 28px;">👏👏</div>
+            <div style="font-weight: 600; font-size: 13px; color: #666;">2</div>
+          </div>
+          <div class="wf-placeholder" style="width: 76px; height: 90px; border-radius: 14px;">
+            <div class="emoji" style="font-size: 28px;">👏👏👏</div>
+            <div style="font-weight: 600; font-size: 13px; color: #666;">3</div>
+          </div>
+        </div>
+        <div class="gap-16"></div>
+        <div style="text-align: center; font-size: 22px; color: #CCC;">🔊</div>
+        <div class="gap-8"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works — tap_clap (Syllable Counting)</div>
+      <strong>The child hears a word spoken in syllables and taps how many "claps" they hear.</strong> Used in Path 2 (Syllable Counting).
+      <ul>
+        <li>The audio plays the word <strong>broken into syllables</strong> — e.g., "el · e · phant" with a pause between each syllable.</li>
+        <li>The child sees <strong>clapping-hands images</strong> showing 1, 2, or 3 claps. No numbers are shown — the child counts the hands.</li>
+        <li>This teaches <strong>phonological awareness</strong> — hearing the rhythm and beats in words, which is a foundation for reading.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CHILD-03d: tap_box -->
+  <div class="screen-wrapper">
+    <div class="screen-label">CHILD-03d</div>
+    <div class="screen-name">Lesson · tap_box</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="top-bar"><div class="back">← Back</div><div></div></div>
+        <div class="wf-dots">
+          <div class="wf-dot current"></div>
+          <div class="wf-dot"></div>
+          <div class="wf-dot"></div>
+          <div class="wf-dot"></div>
+          <div class="wf-dot"></div>
+        </div>
+        <div class="gap-16"></div>
+        <div class="wf-text-lg" style="font-size: 17px;">Listen and tap the box!</div>
+        <div class="gap-12"></div>
+        <div class="wf-box-light" style="display: inline-flex; align-items: center; gap: 10px; margin: 0 auto; padding: 12px 24px; font-size: 16px; border-radius: 20px;">
+          <span>🔊</span> <em style="font-size: 18px;">"c...a...t"</em>
+        </div>
+        <div class="gap-20"></div>
+        <div class="wf-placeholder" style="height: 110px; width: 150px; margin: 0 auto; border-radius: 18px; border-width: 3px;">
+          <div class="emoji" style="font-size: 36px;">❓</div>
+          <div style="font-size: 12px; font-weight: 600;">tap to reveal</div>
+        </div>
+        <div class="spacer"></div>
+        <div class="wf-text-sm">Then pick the right picture:</div>
+        <div class="gap-6"></div>
+        <div class="grid-2" style="gap: 10px;">
+          <div class="wf-placeholder" style="height: 80px; border-radius: 14px;">
+            <div class="emoji" style="font-size: 28px;">🐈</div>
+          </div>
+          <div class="wf-placeholder" style="height: 80px; border-radius: 14px;">
+            <div class="emoji" style="font-size: 28px;">🐕</div>
+          </div>
+        </div>
+        <div class="gap-12"></div>
+        <div style="text-align: center; font-size: 22px; color: #CCC;">🔊</div>
+        <div class="gap-8"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works — tap_box (Oral Blending)</div>
+      <strong>The child hears separated sounds and blends them together in their head, then taps the mystery box to reveal the word.</strong> Used in Path 3 (Oral Blending).
+      <ul>
+        <li>The audio plays <strong>individual sounds</strong> with gaps — e.g., "c...a...t" (not the whole word).</li>
+        <li>The child taps the <strong>mystery box</strong> in the centre. It flips open to reveal the blended word (e.g., a picture of a cat appears).</li>
+        <li>Then 2–4 picture options appear below and the child taps the matching one to confirm they understood.</li>
+        <li>This teaches <strong>oral blending</strong> — the ability to hear separate sounds and mentally combine them into a word. A critical pre-reading skill.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CHILD-03e: drag_tokens -->
+  <div class="screen-wrapper">
+    <div class="screen-label">CHILD-03e</div>
+    <div class="screen-name">Lesson · drag_tokens</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="top-bar"><div class="back">← Back</div><div></div></div>
+        <div class="wf-dots">
+          <div class="wf-dot filled"></div>
+          <div class="wf-dot filled"></div>
+          <div class="wf-dot filled"></div>
+          <div class="wf-dot current"></div>
+          <div class="wf-dot"></div>
+        </div>
+        <div class="gap-16"></div>
+        <div class="wf-text-lg" style="font-size: 17px;">Break the word into sounds</div>
+        <div class="gap-12"></div>
+        <div class="wf-box-light" style="display: inline-flex; align-items: center; gap: 10px; margin: 0 auto; padding: 12px 24px; font-size: 16px; border-radius: 20px;">
+          <span>🔊</span> <em style="font-size: 18px;">"cat"</em>
+        </div>
+        <div class="gap-24"></div>
+        <div style="display: flex; justify-content: center; gap: 12px;">
+          <div style="border: 2.5px dashed #C0C0C0; border-radius: 12px; width: 60px; height: 56px; display: flex; align-items: center; justify-content: center; color: #CCC; font-size: 12px;">___</div>
+          <div style="border: 2.5px dashed #C0C0C0; border-radius: 12px; width: 60px; height: 56px; display: flex; align-items: center; justify-content: center; color: #CCC; font-size: 12px;">___</div>
+          <div style="border: 2.5px dashed #C0C0C0; border-radius: 12px; width: 60px; height: 56px; display: flex; align-items: center; justify-content: center; color: #CCC; font-size: 12px;">___</div>
+        </div>
+        <div class="spacer"></div>
+        <div style="display: flex; justify-content: center; gap: 14px;">
+          <div class="wf-box" style="padding: 12px 22px; font-size: 20px;">c</div>
+          <div class="wf-box" style="padding: 12px 22px; font-size: 20px;">a</div>
+          <div class="wf-box" style="padding: 12px 22px; font-size: 20px;">t</div>
+        </div>
+        <div class="wf-text-sm" style="margin-top: 6px;">↑ drag into boxes above</div>
+        <div class="gap-12"></div>
+        <div style="text-align: center; font-size: 22px; color: #CCC;">🔊</div>
+        <div class="gap-8"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works — drag_tokens (Segmenting / Spelling)</div>
+      <strong>The child hears a whole word and drags letter/sound chips into the correct order.</strong> Used in Path 4 (Segmenting) and World 2 (Spelling).
+      <ul>
+        <li>The audio plays the <strong>whole word</strong> — e.g., "cat".</li>
+        <li>The child sees <strong>letter chips</strong> at the bottom (c, a, t) and <strong>empty dashed boxes</strong> above.</li>
+        <li>The child <strong>drags each chip</strong> into the correct box, left to right. The chip snaps into place when close enough.</li>
+        <li>This teaches <strong>segmenting</strong> — breaking a word into its individual sounds — and later, <strong>spelling</strong> in World 2.</li>
+        <li>In easier rounds, the chips are already in order. In harder rounds, they're shuffled or extra distractors are added.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CHILD-03f: trace_letter -->
+  <div class="screen-wrapper">
+    <div class="screen-label">CHILD-03f</div>
+    <div class="screen-name">Lesson · trace_letter</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="top-bar"><div class="back">← Back</div><div></div></div>
+        <div class="wf-dots">
+          <div class="wf-dot current"></div>
+          <div class="wf-dot"></div>
+          <div class="wf-dot"></div>
+          <div class="wf-dot"></div>
+          <div class="wf-dot"></div>
+        </div>
+        <div class="gap-16"></div>
+        <div class="wf-text-lg" style="font-size: 17px;">Trace the letter</div>
+        <div class="gap-12"></div>
+        <div class="wf-box-light" style="display: inline-flex; align-items: center; gap: 10px; margin: 0 auto; padding: 12px 24px; font-size: 16px; border-radius: 20px;">
+          <span>🔊</span> <em style="font-size: 18px;">"sss"</em>
+        </div>
+        <div class="spacer"></div>
+        <div class="wf-placeholder" style="height: 200px; border-radius: 18px; border-width: 3px;">
+          <div style="font-size: 80px; color: #D8D8D8; font-weight: 700;">s</div>
+          <div style="font-size: 11px; color: #A4AA83;">✦ start here</div>
+        </div>
+        <div class="gap-16"></div>
+        <div style="text-align: center; font-size: 22px; color: #CCC;">🔊</div>
+        <div class="gap-8"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works — trace_letter (Letter Formation)</div>
+      <strong>The child traces a letter with their finger following a guided path.</strong> Used in World 2 for each new letter.
+      <ul>
+        <li>A <strong>large letter</strong> is shown with a dotted guide path and a "start here" marker.</li>
+        <li>The child places their finger on the start point and <strong>traces the letter shape</strong>. A green trail follows their finger.</li>
+        <li>The letter sound plays as they trace — e.g., "sss" while tracing the letter S.</li>
+        <li>The app accepts traces <strong>within ±30 pixels</strong> of the guide path — not too strict for little fingers.</li>
+        <li>This teaches <strong>letter formation</strong> — correct pencil strokes that match the UK curriculum.</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- speak_word + feedback + completion + gate -->
+<div class="screen-row">
+
+  <!-- CHILD-03g: speak_word -->
+  <div class="screen-wrapper">
+    <div class="screen-label">CHILD-03g</div>
+    <div class="screen-name">Lesson · speak_word</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="top-bar"><div class="back">← Back</div><div></div></div>
+        <div class="wf-dots">
+          <div class="wf-dot filled"></div>
+          <div class="wf-dot filled"></div>
+          <div class="wf-dot filled"></div>
+          <div class="wf-dot filled"></div>
+          <div class="wf-dot current"></div>
+        </div>
+        <div class="gap-20"></div>
+        <div class="wf-text-lg" style="font-size: 17px;">Say the word!</div>
+        <div class="gap-16"></div>
+        <div class="wf-placeholder" style="height: 110px; border-radius: 14px;">
+          <div class="emoji" style="font-size: 36px;">🐈</div>
+          picture clue
+        </div>
+        <div class="gap-16"></div>
+        <div class="wf-box" style="font-size: 26px; padding: 14px;">cat</div>
+        <div class="spacer"></div>
+        <div style="width: 76px; height: 76px; border-radius: 50%; border: 3px solid #E8A0A0; background: #FFF5F5; display: flex; align-items: center; justify-content: center; font-size: 32px; margin: 0 auto;">🎤</div>
+        <div class="wf-text-sm" style="margin-top: 6px;">hold to speak</div>
+        <div class="gap-16"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works — speak_word (Pronunciation)</div>
+      <strong>The child sees a picture and/or word and says it out loud into the microphone.</strong> Used in World 2 for reading practice.
+      <ul>
+        <li>A picture and the written word are shown — the child holds the microphone button and <strong>says the word aloud</strong>.</li>
+        <li>The app uses <strong>speech recognition</strong> to check if the child said the correct word.</li>
+        <li><strong>Fallback:</strong> If speech recognition can't understand the child (common with young children), the round is automatically skipped and a note is added to the parent analytics.</li>
+        <li>This teaches <strong>word reading and pronunciation</strong> — the final step in phonics where the child reads a word independently.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CHILD-04: Feedback (SOFT version) -->
+  <div class="screen-wrapper">
+    <div class="screen-label">CHILD-04</div>
+    <div class="screen-name">Feedback Overlay</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="gap-8"></div>
+        <div class="wf-text-md" style="font-weight: 700; color: #5B8A6B;">Correct</div>
+        <div class="gap-8"></div>
+        <div class="feedback-correct">
+          <div style="font-size: 11px; color: #5B8A6B; margin-bottom: 4px;">Green glow + chime</div>
+          <div class="grid-2" style="gap: 6px;">
+            <div class="wf-placeholder" style="height: 60px; border-color: #A4D4A0; background: #F0FAF0;">
+              <span style="color: #5B8A6B;">✓ 🐕</span>
+            </div>
+            <div class="wf-placeholder" style="height: 60px; opacity: 0.3;">
+              <span>🐈</span>
+            </div>
+          </div>
+          <div class="wf-text-sm" style="margin-top: 4px;">auto-advance 1.2s</div>
+        </div>
+
+        <div class="gap-16"></div>
+        <div class="wf-text-md" style="font-weight: 700; color: #C0965A;">Oops! Let's try again</div>
+        <div class="gap-8"></div>
+        <div class="feedback-soft">
+          <div style="font-size: 11px; color: #B8964A; margin-bottom: 4px;">Soft wobble + gentle tone</div>
+          <div class="grid-2" style="gap: 6px;">
+            <div style="border: 2px solid #E8D5A0; border-radius: 10px; padding: 4px; background: #FFFBEE;">
+              <div class="wf-placeholder" style="height: 54px; border-color: #E8D5A0;">
+                <span style="font-size: 10px; color: #C0965A;">~ wobble ~</span>
+              </div>
+            </div>
+            <div class="wf-placeholder" style="height: 62px; opacity: 0.3;">
+              <span>🐈</span>
+            </div>
+          </div>
+          <div class="wf-text-sm" style="margin-top: 4px; color: #C0965A;">prompt replays → try again</div>
+        </div>
+
+        <div class="gap-12"></div>
+        <div style="background: #F8F8F6; border: 1px solid #E0E0E0; border-radius: 8px; padding: 8px; font-size: 10px; color: #999; text-align: center;">
+          <strong>No red. No X. No buzzer.</strong><br>
+          Warm amber tones + encouraging wobble.<br>
+          Child never feels "wrong" — just "not yet"
+        </div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works — Feedback</div>
+      <strong>This is not a separate screen — it overlays the lesson screen for a moment after each answer.</strong>
+      <ul>
+        <li><strong>Correct:</strong> The chosen card gets a soft green glow. A happy chime plays. A gentle haptic buzz. After 1.2 seconds, the next round loads automatically.</li>
+        <li><strong>Incorrect:</strong> The chosen card wobbles gently with <strong>warm amber tones</strong> (NOT red). A soft "oops" sound plays. The sound prompt replays so the child can hear it again and try a different answer.</li>
+        <li><strong>Why amber, not red?</strong> Red feels aggressive and punishing for 3-7 year olds. Amber/warm gold says "almost!" and "let's try again" without making the child feel bad. The goal is to encourage, not discourage.</li>
+        <li>There is <strong>never a red X</strong>, never a buzzer sound, and never the word "wrong" anywhere in the app.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CHILD-05: Completion with auto-continue -->
+  <div class="screen-wrapper">
+    <div class="screen-label">CHILD-05</div>
+    <div class="screen-name">Completion</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="spacer"></div>
+        <div style="text-align: center;">
+          <span class="wf-star">⭐</span>
+          <span class="wf-star">⭐</span>
+          <span class="wf-star-empty">☆</span>
+        </div>
+        <div class="gap-16"></div>
+        <div class="wf-text-xl">Amazing work, Isla!</div>
+        <div class="gap-20"></div>
+        <div class="wf-placeholder" style="height: 100px; width: 100px; margin: 0 auto; border-radius: 50%;">
+          <div class="emoji" style="font-size: 36px;">🎉</div>
+        </div>
+        <div class="spacer"></div>
+        <!-- Auto-continue button -->
+        <div style="position: relative; overflow: hidden; border-radius: 20px;">
+          <div class="wf-btn-primary" style="font-size: 16px; padding: 14px; position: relative; z-index: 1;">Continue</div>
+          <div style="position: absolute; bottom: 0; left: 0; height: 4px; background: #A4AA83; border-radius: 2px; width: 65%; z-index: 2;"></div>
+        </div>
+        <div class="wf-text-sm" style="margin-top: 6px;">auto-continues in 3s</div>
+        <div class="gap-12"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works — Lesson Complete</div>
+      <strong>Celebration! The child just finished a lesson.</strong>
+      <ul>
+        <li><strong>Stars animate in</strong> one at a time — 1, 2, or 3 stars based on how many rounds the child got right on the first try.</li>
+        <li>A congratulations message plays with the <strong>child's name</strong> — recorded by Pippi.</li>
+        <li>The "Continue" button has a <strong>3-second progress bar</strong> filling up. If the child doesn't tap it, the app automatically continues — either to the next lesson (if there is one) or back to the Journey Map where the next lesson dot is now unlocked.</li>
+        <li><strong>For timed lessons:</strong> The screen also shows "You completed 12 rounds!" above the stars.</li>
+        <li>Stars are calculated: Normal = 5/5 first-try correct = 3★, 3-4/5 = 2★, 1-2/5 = 1★. Timed = ≥90% = 3★, ≥70% = 2★, any completion = 1★. A child always earns at least 1 star.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CHILD-06: World Gate -->
+  <div class="screen-wrapper">
+    <div class="screen-label">CHILD-06</div>
+    <div class="screen-name">World Gate</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="top-bar"><div class="back">← Back</div><div></div></div>
+        <div class="spacer"></div>
+        <div style="text-align: center; font-size: 44px;">🔒</div>
+        <div class="gap-12"></div>
+        <div class="wf-text-xl">Letter Sounds Island</div>
+        <div class="gap-12"></div>
+        <div class="wf-text-md">Ask a grown-up to unlock more adventures!</div>
+        <div class="gap-20"></div>
+        <div class="wf-btn-primary">Ask a Grown-Up</div>
+        <div class="gap-8"></div>
+        <div class="wf-btn">Maybe Later</div>
+        <div class="spacer"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works — World Gate</div>
+      <strong>When a child taps a locked world on the Journey Map.</strong>
+      <ul>
+        <li>This appears as an overlay when the child reaches <strong>World 2 or beyond</strong> (which requires a paid subscription).</li>
+        <li>Child-friendly language — <strong>no pricing</strong>, no "subscribe", no complex words. Just "Ask a grown-up to unlock more adventures!"</li>
+        <li><strong>"Ask a Grown-Up"</strong> triggers the parent PIN entry screen, then opens the Paywall screen where the parent can subscribe.</li>
+        <li><strong>"Maybe Later"</strong> dismisses the overlay and returns to the Journey Map. No pressure.</li>
+        <li>The lock icon is <strong>friendly, not threatening</strong> — the message frames it as "more adventures to come" not "content you can't access."</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ PARENT SCREENS ============ -->
+<div class="section-title">Parent Screens</div>
+<p class="section-subtitle">PIN → Child Select → Dashboard → Analytics (3 levels) → Settings → Paywall</p>
+<div class="note-row"><span class="section-note">v2: Analytics expanded to 3 drill-down screens. Word-level accuracy. Historical attempts.</span></div>
+
+<div class="screen-row">
+
+  <!-- PARENT-01: PIN -->
+  <div class="screen-wrapper">
+    <div class="screen-label">PARENT-01</div>
+    <div class="screen-name">PIN Entry</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="gap-24"></div>
+        <div class="wf-text-lg">Enter your PIN</div>
+        <div class="gap-20"></div>
+        <div class="row-center">
+          <div class="pin-dot filled"></div>
+          <div class="pin-dot filled"></div>
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+        </div>
+        <div class="gap-24"></div>
+        <div class="numpad">
+          <div class="numpad-key">1</div>
+          <div class="numpad-key">2</div>
+          <div class="numpad-key">3</div>
+          <div class="numpad-key">4</div>
+          <div class="numpad-key">5</div>
+          <div class="numpad-key">6</div>
+          <div class="numpad-key">7</div>
+          <div class="numpad-key">8</div>
+          <div class="numpad-key">9</div>
+          <div class="numpad-key" style="visibility: hidden;"></div>
+          <div class="numpad-key">0</div>
+          <div class="numpad-key">⌫</div>
+        </div>
+        <div class="spacer"></div>
+        <div class="wf-link">Forgot PIN?</div>
+        <div class="gap-16"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works</div>
+      <strong>A simple 4-digit PIN gate</strong> that keeps children out of parent settings. This is NOT a security feature — it's a child deterrent. The PIN is stored on the device only.
+      <ul>
+        <li>The parent taps 4 digits. On the 4th digit, the PIN auto-submits.</li>
+        <li><strong>Wrong PIN:</strong> The dots shake and clear. The parent can try again.</li>
+        <li><strong>"Forgot PIN?"</strong> resets via email verification or re-authentication.</li>
+        <li>The parent sets their PIN either during first setup or when they first access the parent area.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PARENT-02: Child Select -->
+  <div class="screen-wrapper">
+    <div class="screen-label">PARENT-02</div>
+    <div class="screen-name">Child Select</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="top-bar"><div class="back">← Back</div><div></div></div>
+        <div class="wf-text-lg">Your Children</div>
+        <div class="gap-16"></div>
+        <div class="child-card" style="border-color: #244F70;">
+          <div class="avatar">🐰</div>
+          <div class="info">
+            <div class="name">Isla</div>
+            <div class="detail">World 1 · Path 2 · 82% avg accuracy</div>
+          </div>
+        </div>
+        <div class="gap-8"></div>
+        <div class="child-card">
+          <div class="avatar">🐻</div>
+          <div class="info">
+            <div class="name">Leo</div>
+            <div class="detail">World 1 · Path 1 · 68% avg accuracy</div>
+          </div>
+        </div>
+        <div class="gap-16"></div>
+        <div class="wf-btn" style="font-size: 13px;">+ Add Child</div>
+        <div class="spacer"></div>
+        <div class="wf-text-sm">Tap to switch · Max 3 profiles</div>
+        <div class="gap-8"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works</div>
+      <strong>Switch between children or add a new profile.</strong> Each child has completely independent progress — one child's journey doesn't affect another's.
+      <ul>
+        <li><strong>Tap a child card</strong> to make them the active child. The app returns to that child's Entry screen.</li>
+        <li><strong>"+ Add Child"</strong> opens the same name + avatar picker from AUTH-04. Maximum 3 children per account.</li>
+        <li>The parent can also edit a child's name/avatar or delete a profile (with confirmation).</li>
+        <li>The highlighted card (blue border) shows the currently active child.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PARENT-03: Dashboard -->
+  <div class="screen-wrapper">
+    <div class="screen-label">PARENT-03</div>
+    <div class="screen-name">Dashboard</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="top-bar">
+          <div class="back">← Back</div>
+          <div style="font-size: 14px; color: #AAA;">⚙️</div>
+        </div>
+        <div class="wf-text-lg">🐰 Isla's Progress</div>
+        <div class="gap-8"></div>
+        <div class="wf-box-light" style="font-size: 11px; text-align: left; padding: 8px 10px;">
+          <div style="font-weight: 600; color: #444;">World 1 · Path 2 · Syllable Counting</div>
+        </div>
+        <div class="gap-6"></div>
+        <div class="grid-2" style="gap: 6px;">
+          <div class="stat-card"><div class="num">12</div><div class="label">lessons done</div></div>
+          <div class="stat-card"><div class="num">5 🔥</div><div class="label">day streak</div></div>
+          <div class="stat-card"><div class="num">87%</div><div class="label">avg accuracy</div></div>
+          <div class="stat-card"><div class="num">2m 18s</div><div class="label">avg lesson</div></div>
+        </div>
+        <div class="gap-6"></div>
+        <div class="wf-box-light" style="text-align: left; font-size: 11px; padding: 8px 10px;">
+          <div style="font-weight: 600; margin-bottom: 4px;">Smart Tips</div>
+          <div style="color: #5B8A6B;">✅ Great at: Animal sounds (96%)</div>
+          <div style="color: #C07730; margin-top: 2px;">📝 Isla confuses "duck" and "hen" — practice these</div>
+        </div>
+        <div class="gap-6"></div>
+        <div class="wf-btn-primary" style="font-size: 13px; padding: 10px;">View Detailed Analytics</div>
+        <div class="gap-4"></div>
+        <div class="wf-btn" style="font-size: 12px;">Book a Session</div>
+        <div class="gap-8"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works</div>
+      <strong>At-a-glance overview of the active child's learning.</strong> This is the parent's home screen after entering their PIN.
+      <ul>
+        <li><strong>4 stat cards:</strong> Lessons completed, day streak, average accuracy, average lesson time — gives a quick picture of engagement and performance.</li>
+        <li><strong>Smart Tips:</strong> Auto-generated insights based on the child's data. "Great at" highlights strengths (≥90% accuracy areas). Practice tips flag specific weaknesses — e.g., "Isla confuses duck and hen" not just "accuracy is low."</li>
+        <li><strong>"View Detailed Analytics"</strong> opens the drill-down analytics screens (see PARENT-04a/b/c).</li>
+        <li><strong>"Book a Session"</strong> links to Little Readers Tutoring — so parents can book a real tutoring session if their child needs extra help. The email is pre-filled with the child's current path and areas of difficulty.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PARENT-04a: Analytics Level 1 - World Overview -->
+  <div class="screen-wrapper">
+    <div class="screen-label">PARENT-04a</div>
+    <div class="screen-name">Analytics · Worlds</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="top-bar"><div class="back">← Dashboard</div><div></div></div>
+        <div class="wf-text-lg">🐰 Isla's Analytics</div>
+        <div class="gap-12"></div>
+
+        <!-- World 1 -->
+        <div style="background: #F2F8F2; border: 1.5px solid #C8DCC8; border-radius: 12px; padding: 10px;">
+          <div style="font-size: 13px; font-weight: 700; color: #444;">World 1 · Sound Awareness</div>
+          <div class="gap-4"></div>
+          <div class="progress-bar"><div class="progress-bar-fill" style="width: 45%; background: #A4AA83;"></div></div>
+          <div style="display: flex; justify-content: space-between; font-size: 10px; color: #999; margin-top: 4px;">
+            <span>6 / 16 lessons</span>
+            <span>82% accuracy ↑</span>
+          </div>
+          <div class="gap-4"></div>
+          <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+            <span class="word-pill strong">Path 1 ✓</span>
+            <span class="word-pill ok">Path 2 ···</span>
+            <span class="word-pill" style="background: #F0F0F0; color: #CCC;">Path 3 🔒</span>
+            <span class="word-pill" style="background: #F0F0F0; color: #CCC;">Path 4 🔒</span>
+          </div>
+          <div class="gap-4"></div>
+          <div class="wf-text-sm" style="color: #244F70; text-decoration: underline;">View paths →</div>
+        </div>
+
+        <div class="gap-8"></div>
+
+        <!-- World 2 -->
+        <div style="background: #F0F0F0; border: 1.5px solid #D8D8D8; border-radius: 12px; padding: 10px; opacity: 0.5;">
+          <div style="font-size: 13px; font-weight: 700; color: #666;">World 2 · Letter Sounds 🔒</div>
+          <div class="gap-4"></div>
+          <div class="progress-bar"><div class="progress-bar-fill" style="width: 0%;"></div></div>
+          <div style="font-size: 10px; color: #BBB; margin-top: 4px;">Requires World 1 mastery + premium</div>
+        </div>
+
+        <div class="spacer"></div>
+        <div style="background: #FFF8EE; border: 1px solid #E8D5A0; border-radius: 8px; padding: 8px; font-size: 10px; color: #B8964A; text-align: center;">
+          <strong>Trend:</strong> Accuracy improved 68% → 82% over 2 weeks
+        </div>
+        <div class="gap-8"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works — Analytics Level 1 (Worlds)</div>
+      <strong>The big picture.</strong> Shows each world as an expandable card with overall progress.
+      <ul>
+        <li>Each world card shows: <strong>completion percentage</strong> (lessons done / total), <strong>average accuracy</strong> with a trend arrow (↑ improving, ↓ declining), and <strong>path status pills</strong> (completed, in progress, locked).</li>
+        <li>Tapping <strong>"View paths →"</strong> drills down into that world's paths (PARENT-04b).</li>
+        <li>The <strong>trend note</strong> at the bottom shows improvement over time — "Accuracy improved 68% → 82% over 2 weeks." This helps parents see that even if a score isn't perfect, their child is progressing.</li>
+        <li>Locked worlds are shown but greyed out with an explanation of what's needed to unlock them.</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<div class="screen-row">
+
+  <!-- PARENT-04b: Analytics Level 2 - Path Detail -->
+  <div class="screen-wrapper">
+    <div class="screen-label">PARENT-04b</div>
+    <div class="screen-name">Analytics · Path Detail</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="top-bar"><div class="back">← World 1</div><div></div></div>
+        <div class="wf-text-lg" style="font-size: 14px;">Path 1 · Listening to Sounds</div>
+        <div class="gap-4"></div>
+        <div class="progress-bar"><div class="progress-bar-fill" style="width: 100%; background: #A4AA83;"></div></div>
+        <div class="wf-text-sm" style="margin-top: 2px;">Complete · 82% avg accuracy</div>
+        <div class="gap-8"></div>
+
+        <!-- Lessons -->
+        <div class="attempt-card" style="margin-bottom: 6px;">
+          <div class="header"><span>L1 · Animal Sounds</span><span>⭐⭐⭐ 96%</span></div>
+          <div class="rounds">2 attempts · Best: 5/5 correct</div>
+          <div class="wf-text-sm" style="text-align: left; color: #244F70; text-decoration: underline; margin-top: 4px;">View attempts →</div>
+        </div>
+        <div class="attempt-card" style="margin-bottom: 6px;">
+          <div class="header"><span>L2T · Timed Challenge</span><span>⭐⭐ 78%</span></div>
+          <div class="rounds">1 attempt · 8 rounds in 60s</div>
+          <div class="wf-text-sm" style="text-align: left; color: #244F70; text-decoration: underline; margin-top: 4px;">View attempts →</div>
+        </div>
+        <div class="attempt-card" style="margin-bottom: 6px;">
+          <div class="header"><span>L3 · Environment Sounds</span><span>⭐⭐⭐ 92%</span></div>
+          <div class="rounds">1 attempt · Best: 5/5 correct</div>
+        </div>
+        <div class="attempt-card" style="margin-bottom: 6px;">
+          <div class="header"><span>LM · Mastery</span><span>⭐⭐ 81%</span></div>
+          <div class="rounds">3 attempts · Best: 18/22 correct</div>
+        </div>
+
+        <div class="gap-8"></div>
+        <div class="wf-text-sm" style="font-weight: 600;">Word/Sound Accuracy</div>
+        <div class="gap-4"></div>
+        <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+          <span class="word-pill strong">dog 100%</span>
+          <span class="word-pill strong">cat 100%</span>
+          <span class="word-pill strong">cow 95%</span>
+          <span class="word-pill ok">bird 75%</span>
+          <span class="word-pill weak">duck 38%</span>
+          <span class="word-pill weak">hen 42%</span>
+        </div>
+        <div class="gap-8"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works — Analytics Level 2 (Path Detail)</div>
+      <strong>Every lesson in the path, with attempt history and word-level accuracy.</strong>
+      <ul>
+        <li>Each lesson card shows: <strong>lesson name, best star rating, best accuracy, and number of attempts</strong>.</li>
+        <li>Tapping <strong>"View attempts →"</strong> drills down into the round-by-round detail for each attempt (PARENT-04c).</li>
+        <li><strong>Word/Sound Accuracy pills</strong> at the bottom are the most valuable part — they aggregate accuracy across ALL attempts and ALL lessons in the path. Green = strong (≥80%), grey = OK (60–79%), orange = needs practice (&lt;60%).</li>
+        <li>This lets parents say to their child: <strong>"Let's listen to duck sounds together"</strong> instead of just "you need to practice more."</li>
+        <li>This data can also be shared with a tutor during a "Book a Session" call.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PARENT-04c: Analytics Level 3 - Lesson Attempts -->
+  <div class="screen-wrapper">
+    <div class="screen-label">PARENT-04c</div>
+    <div class="screen-name">Analytics · Lesson Attempts</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="top-bar"><div class="back">← Path 1</div><div></div></div>
+        <div class="wf-text-lg" style="font-size: 14px;">L1 · Animal Sounds</div>
+        <div class="gap-8"></div>
+
+        <!-- Attempt 1 -->
+        <div style="font-size: 12px; font-weight: 700; color: #444;">Attempt 2 · Apr 1</div>
+        <div class="wf-text-sm" style="text-align: left;">5/5 correct · 1m 48s · ⭐⭐⭐</div>
+        <div class="gap-4"></div>
+        <div style="font-size: 11px; color: #666; border-left: 2px solid #A4D4A0; padding-left: 8px; margin-bottom: 3px;">
+          R1: 🔊 "woof" → <strong style="color: #5B8A6B;">Dog ✓</strong> <span style="color: #BBB;">0.8s</span>
+        </div>
+        <div style="font-size: 11px; color: #666; border-left: 2px solid #A4D4A0; padding-left: 8px; margin-bottom: 3px;">
+          R2: 🔊 "meow" → <strong style="color: #5B8A6B;">Cat ✓</strong> <span style="color: #BBB;">1.2s</span>
+        </div>
+        <div style="font-size: 11px; color: #666; border-left: 2px solid #A4D4A0; padding-left: 8px; margin-bottom: 3px;">
+          R3: 🔊 "moo" → <strong style="color: #5B8A6B;">Cow ✓</strong> <span style="color: #BBB;">0.9s</span>
+        </div>
+        <div style="font-size: 11px; color: #666; border-left: 2px solid #A4D4A0; padding-left: 8px; margin-bottom: 3px;">
+          R4: 🔊 "quack" → <strong style="color: #5B8A6B;">Duck ✓</strong> <span style="color: #BBB;">1.5s</span>
+        </div>
+        <div style="font-size: 11px; color: #666; border-left: 2px solid #A4D4A0; padding-left: 8px; margin-bottom: 3px;">
+          R5: 🔊 "neigh" → <strong style="color: #5B8A6B;">Horse ✓</strong> <span style="color: #BBB;">1.1s</span>
+        </div>
+
+        <div class="gap-8"></div>
+        <!-- Attempt 2 -->
+        <div style="font-size: 12px; font-weight: 700; color: #444;">Attempt 1 · Mar 30</div>
+        <div class="wf-text-sm" style="text-align: left;">3/5 correct · 2m 14s · ⭐⭐</div>
+        <div class="gap-4"></div>
+        <div style="font-size: 11px; color: #666; border-left: 2px solid #A4D4A0; padding-left: 8px; margin-bottom: 3px;">
+          R1: 🔊 "woof" → <strong style="color: #5B8A6B;">Dog ✓</strong> <span style="color: #BBB;">1.0s</span>
+        </div>
+        <div style="font-size: 11px; color: #666; border-left: 2px solid #E8D5A0; padding-left: 8px; margin-bottom: 3px;">
+          R2: 🔊 "quack" → <strong style="color: #C0965A;">Hen ✗</strong> → Duck ✓ <span style="color: #BBB;">3.2s</span>
+        </div>
+        <div style="font-size: 11px; color: #666; border-left: 2px solid #A4D4A0; padding-left: 8px; margin-bottom: 3px;">
+          R3: 🔊 "meow" → <strong style="color: #5B8A6B;">Cat ✓</strong> <span style="color: #BBB;">0.9s</span>
+        </div>
+        <div style="font-size: 11px; color: #666; border-left: 2px solid #E8D5A0; padding-left: 8px; margin-bottom: 3px;">
+          R4: 🔊 "cluck" → <strong style="color: #C0965A;">Duck ✗</strong> → Hen ✓ <span style="color: #BBB;">4.1s</span>
+        </div>
+        <div style="font-size: 11px; color: #666; border-left: 2px solid #A4D4A0; padding-left: 8px; margin-bottom: 3px;">
+          R5: 🔊 "moo" → <strong style="color: #5B8A6B;">Cow ✓</strong> <span style="color: #BBB;">1.0s</span>
+        </div>
+        <div class="gap-6"></div>
+        <div style="background: #FFF8EE; border-radius: 6px; padding: 6px 8px; font-size: 10px; color: #B8964A;">
+          <strong>Pattern:</strong> Isla improved from 3/5 to 5/5. Duck/hen confusion resolved after retry.
+        </div>
+        <div class="gap-8"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works — Analytics Level 3 (Lesson Attempts)</div>
+      <strong>The deepest level — round-by-round detail for every attempt at a lesson.</strong> This is where a parent (or tutor) can see exactly what happened.
+      <ul>
+        <li>Each attempt is listed chronologically (newest first) showing: <strong>date, score, time taken, and stars earned</strong>.</li>
+        <li>Under each attempt, every round is shown: <strong>what sound was played, what the child chose, whether it was correct</strong>, and how long they took.</li>
+        <li><strong>Incorrect answers</strong> show what the child chose first (e.g., "Hen ✗") and then the correct answer ("Duck ✓") — so parents can see the exact confusion.</li>
+        <li>The <strong>pattern note</strong> at the bottom auto-detects improvement: "Isla improved from 3/5 to 5/5. Duck/hen confusion resolved after retry." This reassures parents that the app is working.</li>
+        <li>Colour-coded left borders: green = correct on first try, amber = needed a retry.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PARENT-05: Settings -->
+  <div class="screen-wrapper">
+    <div class="screen-label">PARENT-05</div>
+    <div class="screen-name">Settings</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="top-bar"><div class="back">← Dashboard</div><div></div></div>
+        <div class="wf-text-lg">Settings</div>
+        <div class="gap-12"></div>
+        <div class="wf-box-light" style="text-align: left; font-size: 12px; padding: 10px;">
+          <div style="font-weight: 600; margin-bottom: 2px;">Account</div>
+          <div style="color: #999; font-size: 11px;">thomas@email.com · Apple</div>
+        </div>
+        <div class="gap-6"></div>
+        <div class="wf-box-light" style="text-align: left; font-size: 12px; padding: 10px;">
+          <div style="font-weight: 600; margin-bottom: 2px;">Subscription</div>
+          <div style="color: #999; font-size: 11px;">Annual · Renews May 2027</div>
+          <div style="color: #244F70; font-size: 11px; margin-top: 4px;">Manage →</div>
+        </div>
+        <div class="gap-4"></div>
+        <div class="setting-row">Manage Profiles <span style="color: #CCC;">›</span></div>
+        <div class="setting-row">Change PIN <span style="color: #CCC;">›</span></div>
+        <div class="setting-row">Privacy Policy <span style="color: #CCC;">›</span></div>
+        <div class="setting-row">Terms of Service <span style="color: #CCC;">›</span></div>
+        <div class="setting-row">Contact Support <span style="color: #CCC;">›</span></div>
+        <div class="gap-4"></div>
+        <div class="wf-text-sm">App Version 1.0.0</div>
+        <div class="spacer"></div>
+        <div class="wf-btn" style="font-size: 12px; color: #C07730;">Sign Out</div>
+        <div class="gap-4"></div>
+        <div class="wf-link" style="color: #D06060; font-size: 11px;">Delete Account</div>
+        <div class="gap-8"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works</div>
+      <strong>Account management and app settings.</strong> Clean, informational layout for parents.
+      <ul>
+        <li><strong>Account:</strong> Shows which email/method they signed in with. Sign out option.</li>
+        <li><strong>Subscription:</strong> Shows current plan and renewal date. "Manage" opens the Apple/Google subscription management screen (handled by the app store, not us).</li>
+        <li><strong>Privacy Policy + Terms:</strong> Required by both App Store and COPPA regulations.</li>
+        <li><strong>"Delete Account"</strong> is required by App Store guidelines. It shows a confirmation dialog and permanently deletes all data for this parent and all their children.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PARENT-06: Paywall -->
+  <div class="screen-wrapper">
+    <div class="screen-label">PARENT-06</div>
+    <div class="screen-name">Paywall</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div style="text-align: right; font-size: 14px; color: #CCC;">✕</div>
+        <div class="wf-text-xl">Unlock All Worlds</div>
+        <div class="gap-8"></div>
+        <div class="wf-placeholder" style="height: 50px;">
+          <span style="font-size: 11px;">world preview cards</span>
+        </div>
+        <div class="gap-6"></div>
+        <div class="plan-card">
+          <div class="plan-name">Monthly</div>
+          <div class="plan-price">€4.99/month</div>
+          <div class="plan-note">14-day free trial</div>
+        </div>
+        <div class="gap-4"></div>
+        <div class="plan-card featured">
+          <div class="plan-name">Annual · Best Value</div>
+          <div class="plan-price">€49.99/year (save 17%)</div>
+          <div class="plan-note">14-day free trial</div>
+        </div>
+        <div class="gap-4"></div>
+        <div class="plan-card">
+          <div class="plan-name">Lifetime</div>
+          <div class="plan-price">€59.99 one-time</div>
+          <div class="plan-note">+ exclusive content</div>
+        </div>
+        <div class="gap-8"></div>
+        <div class="wf-btn-primary">Start Free Trial</div>
+        <div class="gap-4"></div>
+        <div class="wf-link">Restore Purchases</div>
+        <div class="gap-4"></div>
+        <div class="wf-text-sm" style="font-size: 9px;">Terms · Privacy</div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works</div>
+      <strong>Subscription screen — converts free users to paid.</strong> Shown when a parent taps "Ask a Grown-Up" from the World Gate, or from Settings.
+      <ul>
+        <li>Shows <strong>what they get first</strong> (world preview cards) before showing pricing. People buy benefits, not price tags.</li>
+        <li><strong>Three options:</strong> Monthly (€4.99), Annual (€49.99, highlighted as "Best Value"), and Lifetime (€59.99 one-time). Annual is pre-selected as the default.</li>
+        <li>Monthly and Annual include a <strong>14-day free trial</strong> — the parent isn't charged until the trial ends.</li>
+        <li>Lifetime purchase includes <strong>exclusive content</strong> (worksheets, early access to new worlds, special badge).</li>
+        <li><strong>"Restore Purchases"</strong> is required by the App Store — for parents who reinstall or switch devices.</li>
+        <li>The close button (✕) is always visible — <strong>we never trap the parent</strong> on this screen.</li>
+        <li>One purchase covers <strong>all children on the account</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ SHARED ============ -->
+<div class="section-title">Shared Screens</div>
+
+<div class="screen-row">
+  <div class="screen-wrapper">
+    <div class="screen-label">SHARED-01</div>
+    <div class="screen-name">Loading / Splash</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="spacer"></div>
+        <div class="wf-logo" style="font-size: 24px;">Little Readers</div>
+        <div class="gap-16"></div>
+        <div style="text-align: center; color: #CCC; font-size: 20px;">⟳</div>
+        <div class="spacer"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works</div>
+      <strong>Shown briefly when the app first opens</strong> while it connects to the server and checks if the parent is signed in. Should last less than 2 seconds. Shows the Little Readers logo and a subtle spinner.
+    </div>
+  </div>
+
+  <div class="screen-wrapper">
+    <div class="screen-label">SHARED-02</div>
+    <div class="screen-name">Error / Offline</div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="content">
+        <div class="spacer"></div>
+        <div style="text-align: center; font-size: 40px;">🤔</div>
+        <div class="gap-12"></div>
+        <div class="wf-text-lg">Hmm, let's try that again</div>
+        <div class="gap-8"></div>
+        <div class="wf-text-md">Something went wrong</div>
+        <div class="gap-16"></div>
+        <div class="wf-btn-primary">Retry</div>
+        <div class="gap-12"></div>
+        <div class="wf-text-sm">You can still play offline!</div>
+        <div class="spacer"></div>
+      </div>
+    </div>
+    <div class="screen-desc">
+      <div class="desc-title">How it works</div>
+      <strong>Shown when the app can't connect to the internet.</strong> Friendly language — no technical jargon.
+      <ul>
+        <li>"Retry" attempts to reconnect.</li>
+        <li>If the child has <strong>cached progress from previous sessions</strong>, they can continue playing offline. Progress syncs when the internet returns.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WORLD 1 FULL WALKTHROUGH ============ -->
+<div class="section-title" style="border-top: 2px solid #244F70;">World 1 — Full Walkthrough</div>
+<p class="section-subtitle">Sound Awareness Island · 4 Paths · 28 Lessons · What the child experiences from start to finish</p>
+
+<div style="max-width: 900px; margin: 0 auto;">
+
+  <!-- OVERVIEW -->
+  <div style="background: #F2F8F2; border: 2px solid #C8DCC8; border-radius: 16px; padding: 20px; margin-bottom: 32px;">
+    <div style="font-size: 18px; font-weight: 700; color: #244F70; margin-bottom: 8px;">🏝️ World 1 — Sound Awareness Island</div>
+    <div style="font-size: 13px; color: #555; line-height: 1.8;">
+      <strong>Goal:</strong> Build listening and sound awareness skills before any letters are introduced.<br>
+      <strong>Theme:</strong> Tropical island with animal and nature sounds. Soft green background.<br>
+      <strong>Structure:</strong> 4 paths, each teaching a different sound skill. Each path has 3 normal lessons + 3 timed companions + 1 mastery test = <strong>7 lessons per path, 28 total.</strong><br>
+      <strong>Free:</strong> World 1 is permanently free. No subscription needed.<br>
+      <strong>Time:</strong> At one lesson per day, World 1 takes approximately 4 weeks to complete.
+    </div>
+  </div>
+
+  <!-- PATH 1 -->
+  <div style="background: #fff; border: 1.5px solid #E0E0E0; border-radius: 14px; padding: 20px; margin-bottom: 24px;">
+    <div style="font-size: 16px; font-weight: 700; color: #244F70; margin-bottom: 4px;">Path 1 — Listening to Sounds</div>
+    <div style="font-size: 12px; color: #A4AA83; margin-bottom: 12px;">Interaction: tap_picture · Unlocked from the start</div>
+    <div style="font-size: 13px; color: #555; line-height: 1.6; margin-bottom: 16px;">
+      <strong>What the child learns:</strong> To identify different sounds — first animal sounds, then everyday environment sounds, then a mix of both. This is the foundation of phonological awareness: before children can hear individual letter sounds, they need to be able to distinguish between sounds in their world.
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+      <thead>
+        <tr style="border-bottom: 2px solid #E0E0E0; text-align: left;">
+          <th style="padding: 6px 8px; color: #244F70;">Lesson</th>
+          <th style="padding: 6px 8px; color: #244F70;">Title</th>
+          <th style="padding: 6px 8px; color: #244F70;">Type</th>
+          <th style="padding: 6px 8px; color: #244F70;">What happens</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid #F0F0F0;">
+          <td style="padding: 8px; font-weight: 600;">w1-p1-l1</td>
+          <td style="padding: 8px;">Animal Sounds</td>
+          <td style="padding: 8px;"><span style="background: #E8F5E9; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Normal · 5 rounds</span></td>
+          <td style="padding: 8px; color: #666;">Child hears a dog bark, cat meow, cow moo, etc. Taps the matching animal picture. Starts easy (2 options) and gets harder (4 options with similar-sounding animals).</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #F0F0F0; background: #FAFAFA;">
+          <td style="padding: 8px; font-weight: 600;">w1-p1-l2T</td>
+          <td style="padding: 8px;">Animal Sounds ⏱</td>
+          <td style="padding: 8px;"><span style="background: #FFF3E0; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Timed · 60s</span></td>
+          <td style="padding: 8px; color: #666;">Same animal sounds, but with a 60-second timer. How many can the child get right before time runs out? Uses the same picture pool as L1.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #F0F0F0;">
+          <td style="padding: 8px; font-weight: 600;">w1-p1-l3</td>
+          <td style="padding: 8px;">Environment Sounds</td>
+          <td style="padding: 8px;"><span style="background: #E8F5E9; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Normal · 5 rounds</span></td>
+          <td style="padding: 8px; color: #666;">Rain, cars, trains, doorbells, clocks, vacuums. Child hears everyday sounds and identifies them. Teaches awareness that sounds are everywhere, not just animals.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #F0F0F0; background: #FAFAFA;">
+          <td style="padding: 8px; font-weight: 600;">w1-p1-l4T</td>
+          <td style="padding: 8px;">Environment Sounds ⏱</td>
+          <td style="padding: 8px;"><span style="background: #FFF3E0; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Timed · 60s</span></td>
+          <td style="padding: 8px; color: #666;">Timed version of environment sounds. Same pool, 60-second timer.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #F0F0F0;">
+          <td style="padding: 8px; font-weight: 600;">w1-p1-l5</td>
+          <td style="padding: 8px;">Mixed Sounds</td>
+          <td style="padding: 8px;"><span style="background: #E8F5E9; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Normal · 5 rounds</span></td>
+          <td style="padding: 8px; color: #666;">Animals AND environment sounds mixed together. Harder — the child must distinguish between a bird chirp and a doorbell, or a cow moo and a car engine. 3-4 options per round.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #F0F0F0; background: #FAFAFA;">
+          <td style="padding: 8px; font-weight: 600;">w1-p1-l6T</td>
+          <td style="padding: 8px;">Mixed Sounds ⏱</td>
+          <td style="padding: 8px;"><span style="background: #FFF3E0; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Timed · 60s</span></td>
+          <td style="padding: 8px; color: #666;">Timed version of mixed sounds. The ultimate listening challenge for this path.</td>
+        </tr>
+        <tr style="background: #FFF8E1;">
+          <td style="padding: 8px; font-weight: 600;">w1-p1-lM</td>
+          <td style="padding: 8px;">👑 Mastery</td>
+          <td style="padding: 8px;"><span style="background: #FFE082; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Mastery · 90s</span></td>
+          <td style="padding: 8px; color: #666;"><strong>All pools merged.</strong> Animal + environment + mixed sounds, shuffled randomly. 90-second timer. The child must show they've mastered ALL listening skills in this path. Passing unlocks Path 2.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top: 12px; background: #F8F7F4; border-radius: 8px; padding: 10px; font-size: 11px; color: #888;">
+      <strong>Example round:</strong> 🔊 A dog barking sound plays → Child sees 4 picture cards (dog, cat, horse, duck) → Child taps "dog" → Green glow + chime → Next round loads automatically
+    </div>
+  </div>
+
+  <!-- PATH 2 -->
+  <div style="background: #fff; border: 1.5px solid #E0E0E0; border-radius: 14px; padding: 20px; margin-bottom: 24px;">
+    <div style="font-size: 16px; font-weight: 700; color: #244F70; margin-bottom: 4px;">Path 2 — Syllable Counting</div>
+    <div style="font-size: 12px; color: #A4AA83; margin-bottom: 12px;">Interaction: tap_clap · Unlocks after Path 1 Mastery</div>
+    <div style="font-size: 13px; color: #555; line-height: 1.6; margin-bottom: 16px;">
+      <strong>What the child learns:</strong> To hear the "beats" in words. "Dog" has 1 beat. "Rab-bit" has 2. "El-e-phant" has 3. The child hears a word spoken in syllables and taps the matching number of clapping hands. No numbers are shown — just hand images. This is the second step in phonological awareness: hearing rhythm and structure in language.
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+      <thead>
+        <tr style="border-bottom: 2px solid #E0E0E0; text-align: left;">
+          <th style="padding: 6px 8px; color: #244F70;">Lesson</th>
+          <th style="padding: 6px 8px; color: #244F70;">Title</th>
+          <th style="padding: 6px 8px; color: #244F70;">Type</th>
+          <th style="padding: 6px 8px; color: #244F70;">What happens</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid #F0F0F0;">
+          <td style="padding: 8px; font-weight: 600;">w1-p2-l1</td>
+          <td style="padding: 8px;">1–2 Syllable Words</td>
+          <td style="padding: 8px;"><span style="background: #E8F5E9; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Normal · 5 rounds</span></td>
+          <td style="padding: 8px; color: #666;">Simple words: "dog" (1 clap), "rab-bit" (2 claps). Child hears the word and chooses between 1 or 2 clapping-hands images.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #F0F0F0; background: #FAFAFA;">
+          <td style="padding: 8px; font-weight: 600;">w1-p2-l2T</td>
+          <td style="padding: 8px;">1–2 Syllable Words ⏱</td>
+          <td style="padding: 8px;"><span style="background: #FFF3E0; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Timed · 60s</span></td>
+          <td style="padding: 8px; color: #666;">Timed version. Same word pool, 60-second countdown.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #F0F0F0;">
+          <td style="padding: 8px; font-weight: 600;">w1-p2-l3</td>
+          <td style="padding: 8px;">2–3 Syllable Words</td>
+          <td style="padding: 8px;"><span style="background: #E8F5E9; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Normal · 5 rounds</span></td>
+          <td style="padding: 8px; color: #666;">Longer words: "rain-bow" (2), "el-e-phant" (3), "ba-na-na" (3). Choice between 2 or 3 claps.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #F0F0F0; background: #FAFAFA;">
+          <td style="padding: 8px; font-weight: 600;">w1-p2-l4T</td>
+          <td style="padding: 8px;">2–3 Syllable Words ⏱</td>
+          <td style="padding: 8px;"><span style="background: #FFF3E0; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Timed · 60s</span></td>
+          <td style="padding: 8px; color: #666;">Timed version of 2–3 syllable words.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #F0F0F0;">
+          <td style="padding: 8px; font-weight: 600;">w1-p2-l5</td>
+          <td style="padding: 8px;">3–5 Syllable Words</td>
+          <td style="padding: 8px;"><span style="background: #E8F5E9; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Normal · 5 rounds</span></td>
+          <td style="padding: 8px; color: #666;">Big words: "cat-er-pil-lar" (4), "hip-po-pot-a-mus" (5). The hardest syllable counting challenge.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #F0F0F0; background: #FAFAFA;">
+          <td style="padding: 8px; font-weight: 600;">w1-p2-l6T</td>
+          <td style="padding: 8px;">3–5 Syllable Words ⏱</td>
+          <td style="padding: 8px;"><span style="background: #FFF3E0; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Timed · 60s</span></td>
+          <td style="padding: 8px; color: #666;">Timed version of long words. Fast syllable counting under pressure.</td>
+        </tr>
+        <tr style="background: #FFF8E1;">
+          <td style="padding: 8px; font-weight: 600;">w1-p2-lM</td>
+          <td style="padding: 8px;">👑 Mastery</td>
+          <td style="padding: 8px;"><span style="background: #FFE082; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Mastery · 90s</span></td>
+          <td style="padding: 8px; color: #666;"><strong>All syllable pools merged.</strong> 1-syllable through 5-syllable words, shuffled. 90-second timer. Passing unlocks Path 3.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top: 12px; background: #F8F7F4; border-radius: 8px; padding: 10px; font-size: 11px; color: #888;">
+      <strong>Example round:</strong> 🔊 "el · e · phant" plays with pauses between syllables → Child sees 3 options: 👏(1), 👏👏(2), 👏👏👏(3) → Child taps 3 claps → Green glow + chime
+    </div>
+  </div>
+
+  <!-- PATH 3 -->
+  <div style="background: #fff; border: 1.5px solid #E0E0E0; border-radius: 14px; padding: 20px; margin-bottom: 24px;">
+    <div style="font-size: 16px; font-weight: 700; color: #244F70; margin-bottom: 4px;">Path 3 — Oral Blending</div>
+    <div style="font-size: 12px; color: #A4AA83; margin-bottom: 12px;">Interactions: tap_box + tap_picture · Unlocks after Path 2 Mastery</div>
+    <div style="font-size: 13px; color: #555; line-height: 1.6; margin-bottom: 16px;">
+      <strong>What the child learns:</strong> To hear separated sounds and blend them together into a word in their head. The audio says "c...a...t" with gaps, and the child figures out the word is "cat." This is <strong>the most important pre-reading skill</strong> — it's the mental process children use when sounding out written words for the first time.
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+      <thead>
+        <tr style="border-bottom: 2px solid #E0E0E0; text-align: left;">
+          <th style="padding: 6px 8px; color: #244F70;">Lesson</th>
+          <th style="padding: 6px 8px; color: #244F70;">Title</th>
+          <th style="padding: 6px 8px; color: #244F70;">Type</th>
+          <th style="padding: 6px 8px; color: #244F70;">What happens</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid #F0F0F0;">
+          <td style="padding: 8px; font-weight: 600;">w1-p3-l1</td>
+          <td style="padding: 8px;">Blend and Reveal</td>
+          <td style="padding: 8px;"><span style="background: #E8F5E9; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Normal · 5 rounds</span></td>
+          <td style="padding: 8px; color: #666;"><strong>tap_box interaction.</strong> Child hears "c...a...t", taps the mystery box in the centre, and it reveals a picture of a cat. Round 1 is a demo. This introduces blending gently — the child just has to tap to see the answer.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #F0F0F0; background: #FAFAFA;">
+          <td style="padding: 8px; font-weight: 600;">w1-p3-l2T</td>
+          <td style="padding: 8px;">Blend and Reveal ⏱</td>
+          <td style="padding: 8px;"><span style="background: #FFF3E0; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Timed · 60s</span></td>
+          <td style="padding: 8px; color: #666;">Timed tap_box. Same blending, faster pace.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #F0F0F0;">
+          <td style="padding: 8px; font-weight: 600;">w1-p3-l3</td>
+          <td style="padding: 8px;">Blend and Choose</td>
+          <td style="padding: 8px;"><span style="background: #E8F5E9; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Normal · 5 rounds</span></td>
+          <td style="padding: 8px; color: #666;"><strong>tap_picture interaction.</strong> Now harder — child hears "s...i...t" and must choose the correct picture from 2-4 options (sit vs pig, for example). No mystery box — the child must blend the sounds mentally.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #F0F0F0; background: #FAFAFA;">
+          <td style="padding: 8px; font-weight: 600;">w1-p3-l4T</td>
+          <td style="padding: 8px;">Blend and Choose ⏱</td>
+          <td style="padding: 8px;"><span style="background: #FFF3E0; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Timed · 60s</span></td>
+          <td style="padding: 8px; color: #666;">Timed blending with picture choices. Harder options (cat vs mat vs rat).</td>
+        </tr>
+        <tr style="background: #FFF8E1;">
+          <td style="padding: 8px; font-weight: 600;">w1-p3-lM</td>
+          <td style="padding: 8px;">👑 Mastery</td>
+          <td style="padding: 8px;"><span style="background: #FFE082; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Mastery · 90s</span></td>
+          <td style="padding: 8px; color: #666;"><strong>All blending pools merged.</strong> Mixed tap_box and tap_picture rounds. 90-second timer. Passing unlocks Path 4.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top: 12px; background: #F8F7F4; border-radius: 8px; padding: 10px; font-size: 11px; color: #888;">
+      <strong>Example round (tap_box):</strong> 🔊 "d...o...g" plays → Mystery box appears → Child taps box → Box opens to show 🐕 → Round complete<br>
+      <strong>Example round (tap_picture):</strong> 🔊 "c...u...p" plays → Child sees 3 pictures: cup, pup, mug → Child taps "cup" → Green glow
+    </div>
+  </div>
+
+  <!-- PATH 4 -->
+  <div style="background: #fff; border: 1.5px solid #E0E0E0; border-radius: 14px; padding: 20px; margin-bottom: 24px;">
+    <div style="font-size: 16px; font-weight: 700; color: #244F70; margin-bottom: 4px;">Path 4 — Oral Segmenting</div>
+    <div style="font-size: 12px; color: #A4AA83; margin-bottom: 12px;">Interactions: drag_tokens + tap_clap + tap_picture · Unlocks after Path 3 Mastery</div>
+    <div style="font-size: 13px; color: #555; line-height: 1.6; margin-bottom: 16px;">
+      <strong>What the child learns:</strong> The reverse of blending — hearing a whole word and breaking it into its individual sounds. "Cat" becomes "c...a...t." This is the last step before letters. The child can now hear individual sounds in words, which means they're ready for World 2 where they'll match those sounds to letters.
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+      <thead>
+        <tr style="border-bottom: 2px solid #E0E0E0; text-align: left;">
+          <th style="padding: 6px 8px; color: #244F70;">Lesson</th>
+          <th style="padding: 6px 8px; color: #244F70;">Title</th>
+          <th style="padding: 6px 8px; color: #244F70;">Type</th>
+          <th style="padding: 6px 8px; color: #244F70;">What happens</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid #F0F0F0;">
+          <td style="padding: 8px; font-weight: 600;">w1-p4-l1</td>
+          <td style="padding: 8px;">Break the Word</td>
+          <td style="padding: 8px;"><span style="background: #E8F5E9; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Normal · 5 rounds</span></td>
+          <td style="padding: 8px; color: #666;"><strong>drag_tokens interaction.</strong> Child sees a picture of a dog. Three letter chips (d, o, g) appear below. Three empty dashed boxes above. The child drags each chip into the correct box to spell out the sounds. Round 1 is a demo.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #F0F0F0; background: #FAFAFA;">
+          <td style="padding: 8px; font-weight: 600;">w1-p4-l2T</td>
+          <td style="padding: 8px;">Break the Word ⏱</td>
+          <td style="padding: 8px;"><span style="background: #FFF3E0; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Timed · 60s</span></td>
+          <td style="padding: 8px; color: #666;">Timed drag_tokens. Same pool, 60-second countdown. Harder rounds add distractor chips.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #F0F0F0;">
+          <td style="padding: 8px; font-weight: 600;">w1-p4-l3</td>
+          <td style="padding: 8px;">Count the Sounds</td>
+          <td style="padding: 8px;"><span style="background: #E8F5E9; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Normal · 5 rounds</span></td>
+          <td style="padding: 8px; color: #666;"><strong>tap_clap interaction.</strong> Similar to Path 2, but counting <strong>phonemes</strong> not syllables. "Cat" = 3 sounds (c-a-t), not 1 syllable. Child sees picture + hears word, then taps the right number of clapping hands. Subtle but important distinction.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #F0F0F0; background: #FAFAFA;">
+          <td style="padding: 8px; font-weight: 600;">w1-p4-l4T</td>
+          <td style="padding: 8px;">Count the Sounds ⏱</td>
+          <td style="padding: 8px;"><span style="background: #FFF3E0; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Timed · 60s</span></td>
+          <td style="padding: 8px; color: #666;">Timed phoneme counting. Fast-paced sound awareness.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #F0F0F0;">
+          <td style="padding: 8px; font-weight: 600;">w1-p4-l5</td>
+          <td style="padding: 8px;">Sound Detective</td>
+          <td style="padding: 8px;"><span style="background: #E8F5E9; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Normal · 5 rounds</span></td>
+          <td style="padding: 8px; color: #666;"><strong>tap_picture interaction.</strong> Child sees a picture and three segmentation options written out (p-i-n, p-n-i, i-p-n). Must tap the correctly segmented version. This tests whether they can identify the right order of sounds.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #F0F0F0; background: #FAFAFA;">
+          <td style="padding: 8px; font-weight: 600;">w1-p4-l6T</td>
+          <td style="padding: 8px;">Sound Detective ⏱</td>
+          <td style="padding: 8px;"><span style="background: #FFF3E0; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Timed · 60s</span></td>
+          <td style="padding: 8px; color: #666;">Timed segmentation identification. The hardest listening challenge in World 1.</td>
+        </tr>
+        <tr style="background: #FFF8E1;">
+          <td style="padding: 8px; font-weight: 600;">w1-p4-lM</td>
+          <td style="padding: 8px;">👑 Mastery</td>
+          <td style="padding: 8px;"><span style="background: #FFE082; padding: 2px 6px; border-radius: 4px; font-size: 10px;">Mastery · 90s</span></td>
+          <td style="padding: 8px; color: #666;"><strong>All segmenting pools merged.</strong> Drag_tokens rounds primarily. 90-second timer. <strong>Passing this unlocks World 2</strong> (Letter Sounds Island) — but only for subscribers.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top: 12px; background: #F8F7F4; border-radius: 8px; padding: 10px; font-size: 11px; color: #888;">
+      <strong>Example round (drag_tokens):</strong> 🖼️ Picture of a sun → Chips: s, u, n → Boxes: [___] [___] [___] → Child drags s→box1, u→box2, n→box3 → Green glow<br>
+      <strong>Example round (tap_clap):</strong> 🖼️ Picture of a cat + 🔊 "cat" → Options: 👏👏(2), 👏👏👏(3) → Child taps 3 (c-a-t = 3 phonemes) → Green glow
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div style="background: #F0F5F8; border: 2px solid #C0D8E8; border-radius: 16px; padding: 20px; margin-bottom: 24px;">
+    <div style="font-size: 16px; font-weight: 700; color: #244F70; margin-bottom: 12px;">World 1 Summary — The Learning Journey</div>
+    <div style="font-size: 13px; color: #555; line-height: 2;">
+      <strong>Path 1 (Listening):</strong> "Can my child tell sounds apart?" → tap_picture<br>
+      <strong>Path 2 (Syllables):</strong> "Can my child hear beats in words?" → tap_clap<br>
+      <strong>Path 3 (Blending):</strong> "Can my child combine sounds into words?" → tap_box + tap_picture<br>
+      <strong>Path 4 (Segmenting):</strong> "Can my child break words into sounds?" → drag_tokens + tap_clap + tap_picture<br>
+      <br>
+      <strong>Total:</strong> 28 lessons (12 normal + 12 timed + 4 mastery)<br>
+      <strong>Duration:</strong> ~4 weeks at 1 lesson per day<br>
+      <strong>After completion:</strong> Child has a solid foundation in sound awareness and is ready for letter-sound correspondences in World 2.
+    </div>
+  </div>
+
+  <!-- WHAT HAPPENS NEXT -->
+  <div style="background: #FFF8EE; border: 1.5px solid #E8D5A0; border-radius: 14px; padding: 20px; margin-bottom: 24px;">
+    <div style="font-size: 16px; font-weight: 700; color: #B08040; margin-bottom: 8px;">🔒 What Comes Next — World 2 (Paid)</div>
+    <div style="font-size: 13px; color: #555; line-height: 1.6;">
+      After completing all 4 paths and their mastery lessons, the child reaches World 2 — <strong>Letter Sounds Island</strong>. This world teaches the first 6 letter sounds: <strong>s, a, t, p, i, n</strong>. Each letter has 6 lesson types (sound discovery, letter tracing, initial sounds, sound in words, blend and read CVC words, segment and spell CVC words) plus mastery. World 2 requires a paid subscription (monthly, annual, or lifetime).
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ CHANGELOG ============ -->
+<div class="section-title" style="border-top: 2px solid #244F70;">Version History</div>
+<div style="max-width: 600px; margin: 16px auto; font-size: 13px; color: #555; line-height: 1.8;">
+  <strong>v3 (this version):</strong><br>
+  — Journey map now shows lesson titles next to each node<br>
+  — Added full World 1 walkthrough at the end: all 4 paths, 28 lessons, with detailed descriptions of what the child experiences in each lesson and example rounds<br>
+  <br>
+  <strong>v2:</strong><br>
+  — All 4 onboarding slides shown with content<br>
+  — Zig-zag Duolingo-style journey path<br>
+  — Full-height lesson layouts. Back button top-left, parent icon top-right consistently<br>
+  — Soft amber feedback for incorrect (no red/harsh)<br>
+  — 3-second auto-continue on completion<br>
+  — Analytics expanded to 3 drill-down screens with word-level accuracy<br>
+  — "How it works" descriptions added under every screen<br>
+  <br>
+  <strong>v1:</strong> Initial wireframes. 18 screens.
+</div>
+
+<div style="text-align: center; margin-top: 48px; padding: 24px; border-top: 1px solid #ddd;">
+  <div class="wf-text-sm">Little Readers · Wireframes v3 · 22 screens + World 1 walkthrough</div>
+  <div class="wf-text-sm">Smart Umbrella Group · April 2026</div>
+</div>
+
+</body>
+</html>
